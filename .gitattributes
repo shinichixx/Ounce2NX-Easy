@@ -1,0 +1,7 @@
+# The WSL script runs in Linux: it must keep Unix line endings.
+*.sh   text eol=lf
+*.cs   text
+*.md   text
+*.yml  text eol=lf
+*.ico  binary
+*.png  binary

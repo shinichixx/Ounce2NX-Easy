@@ -1,0 +1,20 @@
+# Build output
+dist/
+*.exe
+
+# Never commit console keys or game files
+*.keys
+prod.keys
+title.keys
+*.nup
+*.nsp
+*.nsz
+*.xci
+*.xcz
+*.nca
+*.nro
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
