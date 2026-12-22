@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png" width="96" alt="Ounce2NX Easy icon">
+  <img src="https://raw.githubusercontent.com/shinichixx/Ounce2NX-Easy/main/docs/icon.png" width="112" alt="Ounce2NX Easy icon">
 </p>
 
 <h1 align="center">Ounce2NX Easy</h1>
