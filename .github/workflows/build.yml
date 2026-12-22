@@ -16,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Mono
         run: sudo apt-get update -q && sudo apt-get install -y -q mono-devel
@@ -37,7 +37,7 @@ jobs:
       - name: Checksum
         run: cd dist && sha256sum Ounce2NX-Easy.exe > Ounce2NX-Easy.exe.sha256 && cat Ounce2NX-Easy.exe.sha256
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Ounce2NX-Easy
           path: dist/
