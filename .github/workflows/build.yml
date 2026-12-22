@@ -1,12 +1,16 @@
-# Builds Ounce2NX-Easy.exe on every push. Pushing a tag such as v1.2.0 also
-# publishes a GitHub release with the exe attached.
+# Builds Ounce2NX-Easy.exe on every push and pull request.
+#
+# To release a new version: on GitHub, Releases > Draft a new release, create a
+# tag such as v1.2.0 (it must match AssemblyVersion in src/Ounce2NXEasy.cs) and
+# publish. This workflow then builds the exe and attaches it to that release.
 name: Build
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -24,12 +28,12 @@ jobs:
       - name: Check the WSL script
         run: bash -n src/o2n-easy.sh
 
-      - name: Check the version matches the tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Check the version matches the release
+        if: github.event_name == 'release'
         run: |
           v="${GITHUB_REF_NAME#v}"
           grep -q "AssemblyVersion(\"$v.0\")" src/Ounce2NXEasy.cs || {
-            echo "::error::src/Ounce2NXEasy.cs is not version $v (AssemblyVersion)"; exit 1; }
+            echo "::error::The release is $GITHUB_REF_NAME but src/Ounce2NXEasy.cs has another AssemblyVersion"; exit 1; }
 
       - name: Build
         run: ./build.sh
@@ -42,11 +46,13 @@ jobs:
           name: Ounce2NX-Easy
           path: dist/
 
-      - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Attach the exe to the release
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/Ounce2NX-Easy.exe dist/Ounce2NX-Easy.exe.sha256 \
-            --title "Ounce2NX Easy $GITHUB_REF_NAME" \
-            --notes-file .github/release-notes.md --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/Ounce2NX-Easy.exe dist/Ounce2NX-Easy.exe.sha256 --clobber
+          # A release published with no description gets the standard download notes.
+          if [ -z "$(gh release view "$GITHUB_REF_NAME" --json body --jq .body)" ]; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file .github/release-notes.md
+          fi

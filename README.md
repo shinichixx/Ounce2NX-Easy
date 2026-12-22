@@ -170,8 +170,9 @@ sudo apt-get install mono-devel
 ./build.sh            # → dist/Ounce2NX-Easy.exe
 ```
 
-Every push is built by [GitHub Actions](.github/workflows/build.yml). Pushing a tag such as `v1.2.0`
-publishes a release with the exe and its SHA-256 checksum. The version in `src/Ounce2NXEasy.cs` must match the tag.
+Every push is built by [GitHub Actions](.github/workflows/build.yml). To release a version, publish a GitHub
+release with a tag such as `v1.2.0` (*Releases → Draft a new release*). The workflow builds the exe and attaches it,
+along with its SHA-256 checksum. The tag must match `AssemblyVersion` in `src/Ounce2NXEasy.cs`.
 
 ## Credits
 
